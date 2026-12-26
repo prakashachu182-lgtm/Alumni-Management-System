@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Home Page{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}<aside><strong class="brand">Alumni Hub</strong><nav><a class="active" href="{% url 'home' %}">Home Page</a></nav>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="orange">Log out</button></form></aside>{% endblock %}
+{% block body %}<header class="top"><a class="who" href="{% url 'dashboard' %}#profile"><span class="avatar">{{ me.name|slice:":1"|upper }}</span>Profile</a>
+<form role="search"><input type="search" name="q" value="{{ q }}" placeholder="Search Alumni" aria-label="Search Alumni"><button>Search</button></form></header>
+<p class="box mint"><strong>You have successfully logged in</strong></p>
+<div class="people">{% for p in people %}<article class="box person"><span class="avatar">{{ p.name|slice:":1"|upper }}</span><h3>{{ p.name }}</h3>
+<p>{{ p.course }}, {{ p.batch }}<br>{{ p.department }}{% if p.designation %}<br>{{ p.designation }}, {{ p.company }}{% endif %}</p></article>
+{% empty %}<p class="box">{% if q %}No alumni match “{{ q }}”.{% else %}No approved alumni yet.{% endif %}</p>{% endfor %}</div>{% endblock %}

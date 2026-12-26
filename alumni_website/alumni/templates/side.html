@@ -1,0 +1,3 @@
+<aside><strong class="brand">Alumni Hub</strong><nav>{% if user.is_staff %}<a href="{% url 'verify' %}">Verification</a><a href="/django-admin/">Events and records</a>{% else %}
+<a href="{% url 'home' %}">Home Page</a><a href="#overview">Overview</a><a href="#profile">Profile</a><a href="#support">Student support</a><a href="#sponsorship">Sponsorships</a><a href="#contribution">Contributions</a><a href="#events">Events</a><a href="#career">Careers</a>{% endif %}</nav>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="orange">Log out</button></form></aside>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% include "side.html" %}{% endblock %}
+{% block body %}<section id="overview"><h1>Hello, {{ me.name }}</h1>
+<div class="grid">{% for key,label,rows in sections %}<a class="box stat" href="#{{ key }}"><b>{{ rows|length }}</b>{{ label }}</a>{% endfor %}</div>
+<div class="box yellow"><h3>Notifications</h3>{% for e in events|slice:":3" %}<p>{{ e.title }} is on {{ e.date|date:"j M" }} at {{ e.venue }}.</p>{% empty %}<p>No new notifications.</p>{% endfor %}</div></section>
+<button type="button" data-open="add">Add an entry</button>
+<dialog id="add" class="box" {% if entry_form.errors %}data-show{% endif %}><h2>Add an entry</h2><form method="post">{% csrf_token %}<input type="hidden" name="action" value="entry">{{ entry_form.as_p }}<button>Save entry</button> <button type="button" class="pink" data-close>Cancel</button></form></dialog>
+{% for key,label,rows in sections %}<section id="{{ key }}"><h2>{{ label }}</h2>
+<div class="scroll"><table><tr><th>Title</th><th>Details</th><th>Amount</th><th>Date</th></tr>{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.details }}</td><td>{{ r.amount|default:"" }}</td><td>{{ r.created|date:"j M Y" }}</td></tr>{% empty %}<tr><td colspan="4">Nothing yet. Use “Add an entry” to start.</td></tr>{% endfor %}</table></div>
+{% if key == "career" %}<div class="grid">{% for j in jobs %}<article class="box sky"><h3>{{ j.title }}</h3><p>{{ j.details|linebreaksbr }}</p><small>Posted by {{ j.owner.name }}</small></article>{% endfor %}</div>{% endif %}</section>{% endfor %}
+<section id="events"><h2>Events</h2><div class="grid">{% for e in events %}<article class="box lavender"><h3>{{ e.title }}</h3><p>{{ e.date|date:"j M Y, g:i a" }}<br>{{ e.venue }}</p>
+{% if e.pk in going %}<strong>You’re registered</strong>{% else %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="rsvp"><input type="hidden" name="id" value="{{ e.pk }}"><button>Register</button></form>{% endif %}</article>{% empty %}<p class="box">No upcoming events.</p>{% endfor %}</div></section>
+<section id="profile"><h2>Profile</h2><div class="grid wide"><form class="box mint" method="post">{% csrf_token %}<input type="hidden" name="action" value="profile">{{ profile_form.as_p }}<button>Save profile</button></form>
+<form class="box pink" method="post">{% csrf_token %}<input type="hidden" name="action" value="password">{{ password_form.as_p }}<button>Change password</button></form></div></section>{% endblock %}

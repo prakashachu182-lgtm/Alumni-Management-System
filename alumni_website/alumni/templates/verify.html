@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Verification{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% include "side.html" %}{% endblock %}
+{% block body %}<h1>Admin verification</h1>
+{% for p in pending %}<article class="box lavender"><h3>{{ p.name }}</h3><p>{{ p.course }}, {{ p.department }}, batch {{ p.batch }}<br>Register no: {{ p.register_no }}<br>Date of birth: {{ p.dob|date:"j M Y" }}<br>{{ p.user.email }}<br>{% if p.employed == "yes" %}{{ p.designation }}, {{ p.company }}{% else %}{{ p.current_status }}{% endif %}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}"><button class="mint" name="decision" value="approve">Approve</button> <button class="pink" name="decision" value="reject">Reject</button></form></article>
+{% empty %}<p class="box">No registrations are waiting.</p>{% endfor %}
+<h2>Reviewed</h2><div class="scroll"><table><tr><th>Name</th><th>Batch</th><th>Status</th></tr>{% for p in done %}<tr><td>{{ p.name }}</td><td>{{ p.batch }}</td><td>{{ p.get_status_display }}</td></tr>{% endfor %}</table></div>{% endblock %}
