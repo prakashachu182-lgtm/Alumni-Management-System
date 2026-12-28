@@ -27,6 +27,18 @@ class Profile(models.Model):
     designation = models.CharField("Job", max_length=100, blank=True)
     company = models.CharField("Org. name", max_length=100, blank=True)
     current_status = models.CharField("Current status", max_length=100, blank=True, default="")
+    experience = models.TextField("Job description", max_length=1000, blank=True, default="")
+    qualification = models.CharField("Qualification", max_length=150, blank=True, default="")
+    exp_title = models.CharField("Job title", max_length=100, blank=True, default="")
+    exp_org = models.CharField("Organization name", max_length=150, blank=True, default="")
+    exp_type = models.CharField("Employment type", max_length=20, blank=True, default="",
+        choices=[(v, v) for v in ["Full-time", "Part-time", "Self-employed", "Contract", "Internship"]])
+    exp_start = models.DateField("Start date", null=True, blank=True)
+    exp_end = models.DateField("End date", null=True, blank=True)
+    photo = models.FileField("Profile Photo", upload_to="photos/", blank=True)
+    location = models.CharField("Location", max_length=100, blank=True, default="")
+    about = models.TextField("About", max_length=1000, blank=True, default="")
+    college = models.CharField("College name", max_length=150, blank=True, default="")
 
 class Entry(models.Model):
     KINDS = [("support","Student support"),("sponsorship","Equipment sponsorship"),("contribution","Contribution"),("career","Career opportunity")]

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Set your login{% endblock %}
+{% block body %}<section class="box lavender"><h1>Set your login</h1><p>Choose the username and password you will log in with.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save</button></form></section>{% endblock %}

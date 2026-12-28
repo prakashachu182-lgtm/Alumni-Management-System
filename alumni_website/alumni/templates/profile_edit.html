@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Edit Profile{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% include "menu.html" %}{% endblock %}
+{% block body %}<div class="profile"><h1>Edit Profile</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}{% if form.errors %}<p class="box pink">Please correct the fields marked below.</p>{% endif %}
+{% for title, color, fields in groups %}<section class="box {{ color }}"><h2>{{ title }}</h2>{% for f in fields %}{{ f.errors }}<div class="field">{{ f.label_tag }} {{ f }}</div>{% endfor %}</section>{% endfor %}
+<button>Save</button> <a href="{% url 'profile' %}">Cancel</a></form></div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Profile{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% include "menu.html" %}{% endblock %}
+{% block body %}<div class="profile">
+<section class="box card"><div class="cover"></div><div class="inside">{% if me.photo %}<img class="avatar big" src="{{ me.photo.url }}" alt="{{ me.name }}">{% else %}<span class="avatar big">&#128100;</span>{% endif %}
+<h1>{{ me.name }}</h1><p><strong>{{ me.course }}</strong><br>{{ me.department }}<br>Batch {{ me.batch }}<br>Register no: {{ me.register_no }}<br>{{ me.user.email }}{% if me.location %}<br>{{ me.location }}{% endif %}</p>
+{% if me.about %}<p>{{ me.about|linebreaksbr }}</p>{% endif %}<a class="btn" href="{% url 'edit_profile' %}">Edit Profile</a></div></section>
+<section class="box mint"><h2>Current Status</h2><p>{% if me.employed == "yes" %}{{ me.designation }} at {{ me.company }}{% else %}{{ me.current_status|default:"Not added yet" }}{% endif %}</p></section>
+<section class="box sky"><h2>Education</h2><p><strong>{{ me.course }}</strong><br>{{ me.department }}<br>Graduation year: {{ me.batch|slice:"-4:" }}{% if me.qualification %}<br>Qualification: {{ me.qualification }}{% endif %}</p></section>
+<section class="box pink"><h2>Experience</h2>{% if me.exp_title or me.exp_org or me.experience %}<p><strong>{{ me.exp_title }}</strong><br>{{ me.exp_org }}{% if me.exp_type %}<br>{{ me.exp_type }}{% endif %}{% if me.exp_start %}<br>{{ me.exp_start|date:"M Y" }} to {{ me.exp_end|date:"M Y"|default:"Present" }}{% endif %}</p><p>{{ me.experience|linebreaksbr }}</p>{% else %}<p>No experience added yet</p>{% endif %}</section>
+</div>{% endblock %}

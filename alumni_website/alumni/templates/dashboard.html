@@ -10,5 +10,5 @@
 {% if key == "career" %}<div class="grid">{% for j in jobs %}<article class="box sky"><h3>{{ j.title }}</h3><p>{{ j.details|linebreaksbr }}</p><small>Posted by {{ j.owner.name }}</small></article>{% endfor %}</div>{% endif %}</section>{% endfor %}
 <section id="events"><h2>Events</h2><div class="grid">{% for e in events %}<article class="box lavender"><h3>{{ e.title }}</h3><p>{{ e.date|date:"j M Y, g:i a" }}<br>{{ e.venue }}</p>
 {% if e.pk in going %}<strong>You’re registered</strong>{% else %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="rsvp"><input type="hidden" name="id" value="{{ e.pk }}"><button>Register</button></form>{% endif %}</article>{% empty %}<p class="box">No upcoming events.</p>{% endfor %}</div></section>
-<section id="profile"><h2>Profile</h2><div class="grid wide"><form class="box mint" method="post">{% csrf_token %}<input type="hidden" name="action" value="profile">{{ profile_form.as_p }}<button>Save profile</button></form>
+<section id="profile"><h2>Profile</h2><div class="grid wide"><div class="box mint"><a class="btn" href="{% url 'edit_profile' %}">Edit Profile</a></div>
 <form class="box pink" method="post">{% csrf_token %}<input type="hidden" name="action" value="password">{{ password_form.as_p }}<button>Change password</button></form></div></section>{% endblock %}
