@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard{% endblock %}
+{% block body %}<h1>Admin Dashboard</h1><div class="tiles">
+<a class="tile sky" href="{% url 'upload_students' %}">Upload Students</a>
+<a class="tile mint" href="{% url 'promote_batch' %}">Promote Batch to Alumni</a>
+<a class="tile orange" href="{% url 'verify' %}">Pending Registration</a>
+<a class="tile pink" href="{% url 'manage_events' %}">Events</a>
+<a class="tile yellow" href="{% url 'verify_jobs' %}">Job Verification</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="tile lavender">Logout</button></form>
+</div>{% endblock %}

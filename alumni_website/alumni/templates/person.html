@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ person.name }}{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% if user.is_staff %}{% include "side.html" %}{% else %}{% include "menu.html" %}{% endif %}{% endblock %}
+{% block body %}<section class="box sky">{% if person.photo %}<img class="avatar" src="{{ person.photo.url }}" alt="">{% else %}<span class="avatar">&#128100;</span>{% endif %}
+<h1>{{ person.name }}</h1><p>{% if person.role == "alumni" %}<a href="mailto:{{ person.user.email }}">{{ person.user.email }}</a><br>{% endif %}{{ person.course }}<br>{{ person.department }}<br>Batch {{ person.batch }}{% if person.location %}<br>{{ person.location }}{% endif %}</p>
+{% if person.about %}<p>{{ person.about|linebreaksbr }}</p>{% endif %}</section>{% endblock %}

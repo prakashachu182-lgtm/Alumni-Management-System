@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% block title %}Events{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% include "menu.html" %}{% endblock %}
+{% block body %}<h1>Events</h1><div class="events-grid">{% for e in events %}
+<button type="button" class="event-card" data-open="event-{{ e.pk }}">
+<span class="info"><strong>{{ e.title }}</strong>
+<span>{{ e.date|date:"j M" }} &middot; {{ e.time|time:"g:i A" }}{% if e.end_time %} &ndash; {{ e.end_time|time:"g:i A" }}{% endif %}</span>
+<span>&#128205; {{ e.get_event_type_display }} event</span>
+<span class="tags"><b>{{ e.category }}</b><b>{{ e.access }}</b><b>{{ e.get_event_type_display }}</b></span></span>
+{% if e.photo %}<img src="{{ e.photo.url }}" alt="">{% else %}<span class="noimg">&#128197;</span>{% endif %}</button>
+{% empty %}<p class="box">No upcoming events.</p>{% endfor %}</div>
+{% for e in events %}<dialog class="event-modal" id="event-{{ e.pk }}" aria-label="{{ e.title }}"><div class="inner"><button type="button" class="x pink" data-close aria-label="Close">&times;</button>
+<p class="host">{% if e.host_photo %}<img class="avatar" src="{{ e.host_photo.url }}" alt="">{% else %}<span class="avatar">&#128100;</span>{% endif %}<strong>{{ e.host }}</strong></p><h2>{{ e.title }}</h2><p>{{ e.description|linebreaksbr }}</p>
+{% if e.pk in mine %}<p class="box mint">You have already registered for this event.<br>{% if e.event_type == "online" %}Event URL: <a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.url }}</a>{% else %}Location: {{ e.location }}{% endif %}</p>
+{% else %}<form method="post" action="{% url 'register_event' e.pk %}">{% csrf_token %}<button>Register</button></form><p class="result" role="status"></p>{% endif %}</div></dialog>{% endfor %}
+<script>
+document.querySelectorAll('.event-modal').forEach(d => {
+  d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  const form = d.querySelector('form');
+  if (!form) return;
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const out = d.querySelector('.result'), button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      const res = await fetch(form.action, {method: 'POST', body: new FormData(form)});
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      out.className = 'result box mint';
+      out.textContent = data.message + ' ' + data.label + ': ';
+      const value = document.createElement(data.online ? 'a' : 'span');
+      value.textContent = data.value;
+      if (data.online) { value.href = data.value; value.target = '_blank'; value.rel = 'noopener'; }
+      out.append(value);
+      form.hidden = true;
+    } catch {
+      out.textContent = 'Registration failed. Refresh the page and try again.';
+      button.disabled = false;
+    }
+  };
+});
+</script>{% endblock %}

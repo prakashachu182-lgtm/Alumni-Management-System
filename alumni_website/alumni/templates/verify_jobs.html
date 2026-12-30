@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Job Verification{% endblock %}
+{% block body %}<p><a class="btn" href="{% url 'admin_home' %}">Back to Admin Dashboard</a></p><h1>Pending Jobs</h1>
+{% for j in jobs %}<article class="box yellow"><h3>{{ j.title }}</h3><p><strong>{{ j.organisation }}</strong><br>{{ j.department }} | {{ j.job_type }} | {{ j.date|date:"j M Y" }}<br>Shared by {{ j.profile.name }} ({{ j.profile.get_role_display }})</p>
+<p>{{ j.description|linebreaksbr }}</p><p><a href="{{ j.source_url }}" target="_blank" rel="noopener noreferrer">{{ j.source_url }}</a></p>
+<form method="post" action="{% url 'decide_job' j.pk %}">{% csrf_token %}<button class="mint" name="decision" value="approved">Approve</button> <button class="pink" name="decision" value="rejected">Reject</button></form></article>
+{% empty %}<p class="box">No jobs are waiting.</p>{% endfor %}{% endblock %}

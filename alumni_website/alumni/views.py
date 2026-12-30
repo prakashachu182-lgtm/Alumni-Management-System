@@ -20,8 +20,8 @@ def home(request):
     if not request.user.is_authenticated:
         return redirect("login")
     if request.user.is_staff:
-        return redirect("verify")
-    me = Profile.objects.filter(user=request.user, role="alumni", status="approved").first()
+        return redirect("admin_home")
+    me = Profile.objects.filter(user=request.user, role__in=["alumni","student"], status="approved").first()
     if not me:
         raise PermissionDenied
     q = request.GET.get("q", "").strip()

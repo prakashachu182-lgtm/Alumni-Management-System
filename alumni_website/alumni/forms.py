@@ -51,6 +51,10 @@ class SetLoginForm(forms.Form):
         return d
 
 class RegisterForm(ProfileForm, SetLoginForm):
+    def __init__(self, *args, **kwargs):  # past-batches
+        super().__init__(*args, **kwargs)
+        self.fields["batch"].choices = [c for c in self.fields["batch"].choices
+            if not c[0] or int(c[0][-4:]) <= timezone.now().year]
     email = forms.EmailField(max_length=150)
     field_order = ["name","course","department","batch","register_no","email","dob","employed","designation","company","current_status","username","password","password2"]
     def clean(self):

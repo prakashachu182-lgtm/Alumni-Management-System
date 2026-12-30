@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Event{% endblock %}{% block body %}<p><a class="btn" href="{% url 'admin_home' %}">Back to Admin Dashboard</a></p><h1>{{ heading }}</h1><form class="box yellow" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+{% for f in form %}<div class="field">{{ f.errors }}{{ f.label_tag }} {{ f }}</div>{% endfor %}<button>Save Event</button> <a class="btn" href="{% url 'manage_events' %}">Cancel</a></form>
+<script>(() => { const radios = [...document.querySelectorAll('[name=event_type]')], form = radios[0].form;
+const show = () => { const v = radios.find(r => r.checked)?.value;
+for (const [n, w] of [['url','online'],['location','offline']]) form.elements[n].closest('.field').hidden = v !== w; };
+radios.forEach(r => r.onchange = show); show(); })();</script>{% endblock %}

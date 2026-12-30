@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Job Sharing{% endblock %}{% block shell %}app{% endblock %}
+{% block side %}{% include "menu.html" %}{% endblock %}
+{% block body %}<h1>Job Sharing</h1>
+<div class="job-bar"><button type="button" class="mint add-job" data-open="add-job"><span class="plus">+</span> Add Job</button><button type="button" class="filter-btn" onclick="document.getElementById('filters').toggleAttribute('hidden')">Filter</button></div>
+<dialog id="add-job" class="box job-modal" {% if form.errors %}data-show{% endif %}><h2>Add Job</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Submit</button> <button type="button" class="pink" data-close>Cancel</button></form></dialog>
+<div class="job-layout"><form id="filters" class="box lavender filters" method="get" hidden>
+<fieldset><legend>Date</legend>{% for value, label in date_options %}<label><input type="checkbox" name="date" value="{{ value }}" {% if value in dates %}checked{% endif %}> {{ label }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Job Type</legend>{% for v in type_options %}<label><input type="checkbox" name="type" value="{{ v }}" {% if v in types %}checked{% endif %}> {{ v }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Department</legend>{% for v in dept_options %}<label><input type="checkbox" name="dept" value="{{ v }}" {% if v in depts %}checked{% endif %}> {{ v }}</label>{% endfor %}</fieldset>
+<button>Submit</button> <a href="{% url 'jobs_page' %}">Clear</a></form>
+<div class="jobs">{% for j in jobs %}<article class="box job">
+<a class="sharer" href="{% url 'person' j.profile.pk %}">{% if j.profile.photo %}<img class="avatar" src="{{ j.profile.photo.url }}" alt="">{% else %}<span class="avatar">&#128100;</span>{% endif %}<strong>{{ j.profile.name }}</strong></a>
+<h3>{{ j.title }}</h3><p><strong>{{ j.organisation }}</strong><br>&#128197; {{ j.date|date:"j M Y" }}</p><p class="meta"><b>{{ j.department }}</b><b>{{ j.job_type }}</b></p>
+<p class="desc" tabindex="0">{{ j.description|linebreaksbr }}</p><p><a href="{{ j.source_url }}" target="_blank" rel="noopener noreferrer">View original job post</a></p></article>
+{% empty %}<p class="box">No jobs found.</p>{% endfor %}</div></div>
+<script>document.querySelectorAll('[name=date]').forEach(b => b.onchange = () => {
+  if (b.checked) document.querySelectorAll('[name=date]').forEach(o => { if (o !== b) o.checked = false; });
+});</script><script>/* limit-two */
+(() => { const boxes = [...document.querySelectorAll('[name=department]')];
+const update = () => { const on = boxes.filter(b => b.checked), all = on.some(b => b.value === 'All Departments');
+boxes.forEach(b => b.disabled = !b.checked && (all || (on.length > 0 && b.value === 'All Departments'))); };
+boxes.forEach(b => b.onchange = update); update(); })();
+</script>{% endblock %}

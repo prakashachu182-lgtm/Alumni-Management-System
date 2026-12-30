@@ -1,9 +1,8 @@
 {% extends "base.html" %}{% block title %}Home Page{% endblock %}{% block shell %}app{% endblock %}
-{% block side %}<aside><strong class="brand">Alumni Hub</strong><nav><a class="active" href="{% url 'home' %}">Home Page</a><a href="{% url 'profile' %}">Profile</a><a href="{% url 'dashboard' %}">Dashboard</a></nav>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="orange">Log out</button></form></aside>{% endblock %}
-{% block body %}<header class="top"><a class="who" href="{% url 'profile' %}"><span class="avatar">{{ me.name|slice:":1"|upper }}</span>Profile</a>
+{% block side %}{% include "menu.html" %}{% endblock %}
+{% block body %}<header class="top">{% if me.role == "alumni" %}<a class="who" href="{% url 'profile' %}"><span class="avatar">{{ me.name|slice:":1"|upper }}</span>Profile</a>{% else %}<strong>{{ me.name }}</strong>{% endif %}
 <form role="search"><input type="search" name="q" value="{{ q }}" placeholder="Search Alumni" aria-label="Search Alumni"><button>Search</button></form></header>
-<p class="box mint"><strong>You have successfully logged in</strong></p>
+<p class="welcome">Welcome, {{ me.name }}</p><p class="box mint"><strong>You have successfully logged in</strong></p>
 <div class="people">{% for p in people %}<article class="box person">{% if p.photo %}<img class="avatar" src="{{ p.photo.url }}" alt="">{% else %}<span class="avatar">&#128100;</span>{% endif %}<h3>{{ p.name }}</h3>
 <p>{{ p.department }}</p></article>
 {% empty %}<p class="box">{% if q %}No alumni match “{{ q }}”.{% else %}No approved alumni yet.{% endif %}</p>{% endfor %}</div>{% endblock %}
